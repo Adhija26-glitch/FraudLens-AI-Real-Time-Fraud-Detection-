@@ -1,4 +1,5 @@
-# FraudLens: real-time payment fraud prevention platform (v2)
+# FraudLens: real-time payment fraud prevention platform version 1 basic
+
 
 A complete full-stack project: every payment is scored **before money moves** (approve / step-up / block) in about a millisecond, streamed live to
 a dashboard over WebSocket, explained in plain language, investigated in a case workbench, and handled automatically by policy automation. It runs on a laptop, in Docker, and on free hosting.
