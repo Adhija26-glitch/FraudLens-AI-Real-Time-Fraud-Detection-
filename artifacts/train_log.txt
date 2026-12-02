@@ -1,0 +1,21 @@
+[    0.6s] loaded 1004645 rows
+[   11.3s] remark model: 248878 train remarks; train-OOF AP=0.793
+[   11.5s] 12164 scheduled payee reports
+[   11.5s] replaying events through the feature engine ...
+[   23.4s]   replayed 200000/1004645
+[   33.4s]   replayed 400000/1004645
+[   43.1s]   replayed 600000/1004645
+[   53.6s]   replayed 800000/1004645
+[   54.9s] snapshot saved at row 861351
+[   62.1s]   replayed 1000000/1004645
+[   62.1s] feature matrix (934373, 57)
+[   62.5s] train 660770 (fraud 8375) | val 137162 (1993) | test 136441 (1796)
+[100]	valid_0's average_precision: 0.923482
+[200]	valid_0's average_precision: 0.924282
+[  103.2s] best iteration 186; val AP=0.9252
+[  109.5s] thresholds from validation cost: step-up>=0.010 block>=0.300
+[  109.6s] TEST: PR-AUC=0.9215 (vs ground truth 0.9791) ROC-AUC=0.9877 recall@1%FPR=0.969
+[  109.6s] TEST at thresholds: recall flagged=0.972 blocked=0.896 precision flagged=0.512 FPR=0.0124
+[  109.8s] rules: [{"id": "R1", "name": "Person/account payee already reported for fraud 3+ times", "min_action": "BLOCK", "hits": 933, "precision": 0.5219721329046088, "fraud_share_caught": 0.27115812917594656}, {"id": "R2", "name": "3+ wrong PIN attempts on a brand-new device", "min_action": "STEP_UP", "hits": 0, "precision": null, "fraud_share_caught": 0.0}, {"id": "R3", "name": "Screen-sharing app active during a first-time, above-normal payment", "min_action": "STEP_UP", "hits": 224, "precision": 0.5892857142857143, "fraud_share_caught": 0.07349665924276169}, {"id": "R4", "name": "Rapid-fire payments: 8+ attempts in 10 minutes", "min_action": "STEP_UP", "hits": 24, "precision": 0.9583333333333334, "fraud_share_caught": 0.012806236080178173}]
+[  115.1s] scanner: {'test_accuracy': 0.7636839600190386, 'precision': 0.7155807365439093, 'recall': 0.7200684150513113, 'f1': 0.7178175618073316, 'hard_negative_false_positive_rate': 0.46629213483146065, 'n_test': 4202}
+[  115.7s] DONE. artifacts written to /home/claude/proj/fraudlens_platform/artifacts

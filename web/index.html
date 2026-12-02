@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FraudLens · Real-time payment fraud prevention</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%235eead4'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%2304121c' font-family='Arial' font-weight='700'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head><body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">F</div><div><b>FraudLens</b><small>Payment fraud prevention</small></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="foot" id="foot">v1.0 · local mode</div>
+  </aside>
+  <main class="main">
+    <div class="top"><div><h1 id="title"></h1><div class="sub" id="subtitle"></div></div><div class="pills" id="pills"></div>
+      <div class="tools"><div class="seg" id="modeSeg"><button data-m="live">● Live</button><button data-m="replay">⏪ Benchmark</button><button data-m="off">⏸</button></div>
+        <button class="ibtn" id="bell" title="Alerts">🔔<span class="badge hide" id="bellN">0</span></button><button class="ibtn" id="snd" title="Sound alerts">🔇</button><button class="ibtn" id="theme" title="Light / dark">🌗</button><button class="ibtn" id="kbtn" title="Command palette (Ctrl+K)">⌘K</button><button class="ibtn" id="tourBtn" title="Guided tour">🎬</button></div></div>
+    <div id="page"></div>
+  </main>
+</div>
+<div class="panel hide" id="bellPanel"></div><div class="palette hide" id="palette"></div><div class="tour hide" id="tour"></div>
+<div class="scrim" id="scrim"></div><aside class="drawer" id="drawer" aria-live="polite"></aside><div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+<script src="/static/pages2.js"></script>
+<script src="/static/boot.js"></script>
+</body></html>

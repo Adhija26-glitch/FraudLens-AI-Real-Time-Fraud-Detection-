@@ -1,0 +1,5 @@
+# Free automatic HTTPS (Let's Encrypt). Replace the host with your DuckDNS name.
+yourname.duckdns.org {
+    encode gzip
+    reverse_proxy fraudlens:8000
+}

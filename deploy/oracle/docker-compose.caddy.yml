@@ -1,0 +1,17 @@
+# Use together with the main file:   docker compose -f docker-compose.yml -f deploy/oracle/docker-compose.caddy.yml up -d --build
+services:
+  fraudlens:
+    ports: !reset []          # keep the app private; only Caddy is exposed
+    expose: ["8000"]
+  caddy:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/oracle/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [fraudlens]
+    restart: unless-stopped
+volumes:
+  caddy_data:
+  caddy_config:
