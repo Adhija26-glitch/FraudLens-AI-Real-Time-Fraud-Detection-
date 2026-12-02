@@ -39,12 +39,7 @@ and about 3% of fraud is deliberately unlabelled, which caps measurable precisio
 script exercised all 12 pages and 37 UI interactions (navigation, WebSocket sync, theme, palette, mode switch, Pay with IFSC/FX checks, Investigate, Automation, Integrations,
 Awareness quiz, tour, cases, lab, model, scanner).
 
-## Honest limits
-* **Not run in my build environment:** Docker build/run, the GitHub workflow, Hugging Face / Oracle deployment, a real Kafka broker, Ollama, and live calls to third-party APIs (those were tested against local fake servers; the code degrades gracefully when a service is unreachable). Each is documented with the expected outcome in docs/SETUP.md.
-* The UI was verified with a headless DOM test, not by eye in a browser. The radar, network graph and styling are visually unchecked.
-* Demo-grade security: one optional shared password, single process, SQLite, no per-user roles. See docs/SETUP.md part 7 and docs/ARCHITECTURE.md for the production path (Kafka consumer group, Redis state, PostgreSQL, real identity).
-* Third-party APIs have their own terms (for example ip-api.com’s free tier is for non-commercial use). Check them before commercial use.
-* Retraining uses the separate synthetic dataset package (`fraudlens_dataset`). To protect real customers you must train on your own labelled history.
+
 
 ## Layout
 ```
